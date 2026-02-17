@@ -1,38 +1,319 @@
-.App {
-  text-align: center;
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  background: #0a0a0a;
+  color: #e5e5e5;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  padding: 25px 0;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background: #0a0a0a;
+  z-index: 100;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.nav-links a {
+  position: relative;
+  margin-left: 30px;
+  text-decoration: none;
+  color: #a3a3a3;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #3b82f6;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* active link */
+.nav-links a.active {
+  color: #ffffff;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  padding: 140px 0 120px 0;
+  max-width: 900px;
+}
+
+.hero h1 {
+  font-size: 56px;
+  line-height: 1.15;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.hero h1 span {
+  color: #3b82f6;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #8b8b8b;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 320px;
+  
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  transition: transform 0.4s ease;
+}
+
+.hero-image img:hover {
+  transform: scale(1.02);
+}
+
+
+/* BUTTON */
+.primary-btn {
+  background: #3b82f6;
   color: white;
+  padding: 12px 28px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.primary-btn:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* SOCIAL ICONS */
+.socials a {
+  color: #9ca3af;
+  font-size: 22px;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  color: #ffffff;
+}
+
+/* SECTIONS */
+.section {
+  padding: 120px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.section h2 {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 60px;
+  color: #ffffff;
+}
+
+.narrow {
+  max-width: 700px;
+}
+
+/* PROJECT GRID */
+.project-grid {
+  display: grid;
+  gap: 80px;
+}
+
+.project-card {
+  display: grid;
+  gap: 20px;
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease;
+}
+
+.project-card img:hover {
+  transform: scale(1.015);
+}
+
+.project-card h3 {
+  font-size: 20px;
+}
+
+.project-card p {
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+/* TECH BADGES */
+.badges {
+  margin-top: 10px;
+}
+
+.badges span {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 6px 8px 0 0;
+  font-size: 13px;
+  border-radius: 20px;
+  background: rgba(59,130,246,0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59,130,246,0.3);
+}
+
+/* ENGINEER STYLE SKILLS */
+.skills-engineer {
+  display: grid;
+  gap: 50px;
+}
+
+.skills-engineer h4 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #3b82f6;
+}
+
+.skills-engineer p {
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+/* GITHUB */
+.github-container {
+  display: flex;
+  justify-content: center;
+}
+
+.github-container img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 10px;
+}
+
+
+@media (max-width: 900px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
   }
-  to {
-    transform: rotate(360deg);
+
+  .hero-image {
+    margin-top: 40px;
   }
+
+  .hero-image img {
+    margin: auto;
+  }
+}
+
+.hero-image {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+/* FEEDBACK */
+.feedback-grid {
+  display: grid;
+  gap: 50px;
+}
+
+.feedback-card {
+  background: rgba(255,255,255,0.04);
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: 0.3s ease;
+}
+
+.feedback-card:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-4px);
+}
+
+.feedback-card p {
+  color: #d1d5db;
+  font-size: 16px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.feedback-author span {
+  display: block;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.feedback-author small {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+
+/* FOOTER */
+footer {
+  padding: 80px 0;
+  color: #6b7280;
+  font-size: 14px;
+  text-align: left;
 }
